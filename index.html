@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff4e8a, #ff9ecf);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    width: 300px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: float 3s ease-in-out infinite;
+}
+
+h1 {
+    color: #ff4e8a;
+}
+
+button {
+    background: #ff4e8a;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #e63e78;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.heart {
+    position: absolute;
+    color: white;
+    font-size: 20px;
+    animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh); }
+    100% { transform: translateY(110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Happy Valentine 💖</h1>
+    <p id="message">Click the button...</p>
+    <button onclick="showMessage()">Open Card</button>
+</div>
+
+<script>
+function showMessage() {
+    document.getElementById("message").innerHTML =
+    "Hindi ako magaling magsabi... pero gusto kita 💕";
+}
+
+// Falling hearts
+for(let i=0; i<20; i++){
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (3 + Math.random()*5) + "s";
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
